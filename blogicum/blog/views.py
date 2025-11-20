@@ -1,8 +1,7 @@
 from django.shortcuts import render
 
-# Create your views here.
-from django.shortcuts import render
 
+# Список постов
 posts = [
     {
         'id': 0,
@@ -45,15 +44,24 @@ posts = [
                 укутывал их, чтобы не испортились от дождя.''',
     },
 ]
+
+
 def index(request):
-    """GET-запрос для отображения главной странички - списка блогов.
-    :return: отображает список блогов с информацией
     """
-    posts1 = posts.copy()
-    posts1.reverse()
-    context = {'posts': posts1}
-    print(context)
+    Отображает главную страницу с списком постов.
+
+    Args:
+        request: HTTP-запрос.
+
+    Returns:
+        HttpResponse: Страница с отсортированными постами.
+    """
+    posts_reversed = posts.copy()
+    posts_reversed.reverse()
+    context = {'posts': posts_reversed}
     return render(request, 'blog/index.html', context)
+
+
 def post_detail(request, id):
     for post in posts:
         if post['id'] == id:
@@ -61,6 +69,17 @@ def post_detail(request, id):
             return render(request, 'blog/detail.html', context)
     return render(request, 'blog/detail.html', {'real': False})
 
+
 def category_posts(request, category):
+    """
+    Отображает страницу с постами указанной категории.
+
+    Args:
+        request: HTTP-запрос.
+        category (str): Название категории.
+
+    Returns:
+        HttpResponse: Страница с постами категории.
+    """
     return render(request, 'blog/category.html',
                   {'category': category})

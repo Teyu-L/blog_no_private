@@ -1,9 +1,9 @@
 from django.shortcuts import render
 
 def about(request):
-    return render(request, 'about.html')
+    return render(request, 'html/about.html')
 
 def rules(request):
-    return render(request, 'rules.html')
+    return render(request, 'html/rules.html')
 
-# Create your views here.
+

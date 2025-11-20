@@ -4,7 +4,7 @@ from django.shortcuts import render
 from django.shortcuts import render
 
 def index(request):
-    return render(request, 'html/index.html')
+    return render(request, 'index.html')
 def post_detail(request, id):
     posts = [
         {
@@ -48,5 +48,6 @@ def post_detail(request, id):
                 укутывал их, чтобы не испортились от дождя.''',
         },
     ]
-    return render(request, 'detail.html', {'post': posts[id]})
-
+    return render(request, 'html/detail.html', {'post': posts[id]})
+def category_posts(request, category):
+    return render(request, 'html/category.html', {'category': category})
